@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090b12">
+  <title>Dima Community — база анкет</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <div class="shell">
+    <header class="top">
+      <div class="brand"><div class="logo">DC</div><div><b>DIMA COMMUNITY</b><small>SUPER DATABASE</small></div></div>
+      <div id="userbar" class="userbar hidden"><span id="who"></span><button id="logout" class="ghost">Выйти</button></div>
+    </header>
+    <main>
+      <section id="setup" class="panel hidden">
+        <h1>Подключение базы данных</h1>
+        <p>Вставь адрес проекта Supabase и публичный ключ <b>anon / publishable</b>. Эти данные можно хранить на сайте при включённой защите RLS.</p>
+        <label>Project URL<input id="projectUrl" placeholder="https://xxxxx.supabase.co"></label>
+        <label>Публичный ключ (anon / publishable)<input id="publicKey" placeholder="sb_publishable_... или anon key"></label>
+        <button id="saveConfig" class="primary">Подключить</button>
+        <p class="hint">Никогда не вставляй сюда service_role / secret key.</p>
+      </section>
+
+      <section id="auth" class="panel hidden">
+        <div class="eyebrow">ЕДИНАЯ СИСТЕМА ЗАЯВОК</div>
+        <h1>Добро пожаловать</h1>
+        <p class="muted">Войди или создай аккаунт, чтобы отправлять и проверять анкеты.</p>
+        <div class="tabs"><button class="tab active" data-mode="login">Вход</button><button class="tab" data-mode="signup">Регистрация</button></div>
+        <label>Email<input id="email" type="email" autocomplete="email" placeholder="name@example.com"></label>
+        <label>Пароль<input id="password" type="password" autocomplete="current-password" placeholder="Не менее 6 символов"></label>
+        <button id="authSubmit" class="primary wide">Войти</button>
+        <p id="authMsg" class="message"></p>
+      </section>
+
+      <section id="app" class="hidden">
+        <div class="welcome"><div><div class="eyebrow">ПАНЕЛЬ УПРАВЛЕНИЯ</div><h1>Анкеты сообщества</h1><p id="roleText" class="muted"></p></div><div class="stats"><div><b id="totalCount">0</b><small>Всего</small></div><div><b id="pendingCount">0</b><small>На проверке</small></div><div><b id="doneCount">0</b><small>Решено</small></div></div></div>
+        <div class="layout">
+          <section class="panel form-panel">
+            <h2>Подать анкету</h2>
+            <form id="applicationForm">
+              <label>Ваше имя / ник<input id="applicantName" required maxlength="80" placeholder="Например, Dima"></label>
+              <label>На какую должность?<select id="position" required>
+                <option value="">Выберите должность</option>
+                <option>Вет-президент</option><option>Вице-президент</option><option>Младший модератор</option><option>Старший модератор</option><option>Младший администратор</option><option>Старший администратор</option><option>Проверяющий</option><option>Другая должность</option>
+              </select></label>
+              <label>Ваш опыт<textarea id="experience" rows="3" maxlength="2500" placeholder="Расскажите о своём опыте"></textarea></label>
+              <label>Почему хотите занять должность?<textarea id="motivation" rows="4" required maxlength="4000" placeholder="Ваш ответ"></textarea></label>
+              <label>Дополнительная информация<textarea id="extra" rows="3" maxlength="2500" placeholder="Необязательно"></textarea></label>
+              <button class="primary wide" type="submit">Отправить анкету</button>
+              <p id="formMsg" class="message"></p>
+            </form>
+          </section>
+          <section class="panel list-panel">
+            <div class="list-head"><div><h2 id="listTitle">Мои анкеты</h2><p class="muted small" id="listHint">История ваших заявок</p></div><button id="refresh" class="ghost">Обновить</button></div>
+            <div id="applications" class="applications"><div class="empty">Загрузка анкет…</div></div>
+          </section>
+        </div>
+      </section>
+    </main>
+    <footer> Dima Community · Система анкет и проверок </footer>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
